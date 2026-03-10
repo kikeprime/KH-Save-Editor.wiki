@@ -36,12 +36,12 @@ The table contains relative offsets.
 | `0x05` | Max AP | Max AP stat. |
 | `0x06` | Strength | Strength stat. |
 | `0x07` | Defense | Defense stat. |
-| `0x08 - 0x18` | Resistances | Each byte correspond to a resistance. The value is the percent of damage you get from the associated element. So normal damage means `100` (`0x64`) and 20% resistance means `80` (`0x50`). |
+| `0x08 - 0x18` | Resistances | The base resistance stats without the effects of equipment. The value is the percent of damage you get from the associated element. So normal damage means `100` (`0x64`) and 20% resistance means `80` (`0x50`). These never change normally and defined by btltbl.bin. Only Donald and Goofy differ from getting normal damage from everything. |
 | `0x08` | Physical Resistance |  |
-| `0x0A` | Fire Resistance | |
-| `0x0B` | Blizzard Resistance | |
-| `0x0C` | Thunder Resistance | |
-| `0x0D` | Dark Resistance | |
+| `0x0A` | Fire Resistance |  |
+| `0x0B` | Blizzard Resistance |  |
+| `0x0C` | Thunder Resistance |  |
+| `0x0D` | Dark Resistance |  |
 | `0x18` | Accessory Slots | The number of usable accessory slots. A character can only have 8 slots at most. |
 | `0x19 - 0x21` | Accessories | Each byte contains an item ID and there are 8 slots. |
 | `0x21` | Item Slots | The number of usable item slots. A character can only have 8 slots at most. |
