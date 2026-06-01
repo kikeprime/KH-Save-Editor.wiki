@@ -11,23 +11,23 @@ For PS2 FM the currently loaded save file starts at `0x3F8380` in the memory.<br
 For vanilla USA it starts at `0x3F1C90`.<br>
 For vanilla JP it starts at `0x3F2080`.
 
-If the Offset column contains an interval then it must be read as left inclusive, right exclusive just like the Python indexing syntax so the very 1st interval is equivalent to the Python [0:4] indexing so it contains 4 bytes not 5.
+Offset is the start file offset. Size is in bytes and if it's a multibyte structure / value type then the 1st number is the number of instances and the 2nd is the size of the structure / type.
 
 ## Vanilla KH1 save file structure
 
-| Offset | Name | Description |
-| :----- | :--: | ----------- |
-| `0x00 - 0x04` | Header | Possible version code. 4 for vanilla versions, 5 for Final Mix. |
-| `0x04 - 0x048C` | Characters | Stats, equipment and abilities of party members. One of them is supposed to be Winnie the Pooh but has unknown normally invalid data. |
-| `0x048C` | Leveling Path | The Warrior, Guardian and Mystic level up path. The ability/stat table used for leveling up. |
-| `0x048D` | Leveling Curve | Whether you start your journey at Dawn, Midday or Dusk (the Dead of Night). The EXP table used for leveling up. |
-| `0x048E - 0x0492` | Party | Who are the 4 party members. |
-| `0x0492 - 0x0499` | Magic Levels | The tier of each of the 7 spells. |
-| `0x0499 - 0x0599` | Inventory | The byte with index `i` stores the amount of item with index `i` in the stock. `0x0499` is technically unknown I just put here for easier indexing though it seems to be unused. |
-| `0x0599 - 0x059C` | The 48 shared ability slots though we all know that there are only 4 shared abilities but hey it's awesome. These work the same as for characters. |
-| `0x05CC - 0x07C9` | Treasures | The flags for opened treasure chests. Only a portion of them I know are used and the treasure chest flags are only on indices divisible by 4 and only 4 bits are used on a byte at most. Weirdly enough, the chest containing the Aero upgrade in Neverland isn't here but every other chest yes. The clams in Atlantica have their own field see WAY below. |
-| `0x07D0 - 0x07D7` | Summons | The contain the IDs of the unlocked Summons in order you obtain them. There are 7 slots because of Bahamut who was scrapped but his name/command can be added to the Summon menu by filling one of the slots with his ID. |
-| `0x07D8 - 0x0820` | Heartless Kill Counts | How many Heartless you defeated of each kind. There are 2 unused slots in vanilla that got filled in FM but FM still expands this (see the FM section) and creates 4 unused slots. This is where the 2 versions branch. |
+| Offset | Size | Name | Description |
+| :----: | :--: | :--: | ----------- |
+| 0x00 | 0x04 | Header | Possible version code. 4 for vanilla versions, 5 for Final Mix. |
+| 0x04 | 0x0A x 0x74 | Characters | Stats, equipment and abilities of party members. One of them is supposed to be Winnie the Pooh but has unknown normally invalid data. |
+| 0x048C | 0x01 | Leveling Path | The Warrior, Guardian and Mystic level up path. The ability/stat table used for leveling up. |
+| 0x048D | 0x01 | Leveling Curve | Whether you start your journey at Dawn, Midday or Dusk (the Dead of Night). The EXP table used for leveling up. |
+| 0x048E | 0x04 | Party | Who are the 4 party members. |
+| 0x0492 | 0x07 | Magic Levels | The tier of each of the 7 spells. |
+| 0x0499 | 0x0100 | Inventory | The byte with index `i` stores the amount of item with index `i` in the stock. `0x0499` is technically unknown I just put here for easier indexing though it seems to be unused. |
+| 0x0599 | 0x30 | Shared Abilities | The 48 shared ability slots though we all know that there are only 4 shared abilities but hey it's awesome. These work the same as for characters. |
+| 0x05CC | 0x01FD | Treasures | The flags for opened treasure chests. Only a portion of them I know are used and the treasure chest flags are only on indices divisible by 4 and only 4 bits are used on a byte at most. Weirdly enough, the chest containing the Aero upgrade in Neverland isn't here but every other chest yes. The clams in Atlantica have their own field see WAY below. |
+| 0x07D0 | 0x07 | Summons | The contain the IDs of the unlocked Summons in order you obtain them. There are 7 slots because of Bahamut who was scrapped but his name/command can be added to the Summon menu by filling one of the slots with his ID. |
+| 0x07D8 | 0x24 x 0x02 | Heartless Kill Counts | How many Heartless you defeated of each kind. There are 2 unused slots in vanilla that got filled in FM but FM still expands this (see the FM section) and creates 4 unused slots. This is where the 2 versions branch. |
 
 ## Character structure
 
