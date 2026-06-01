@@ -27,7 +27,7 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x0599 | 0x30 | Shared Abilities | The 48 shared ability slots though we all know that there are only 4 shared abilities but hey it's awesome. These work the same as for characters. |
 | 0x05CC | 0x01FD | Treasures | The flags for opened treasure chests. Only a portion of them I know are used and the treasure chest flags are only on indices divisible by 4 and only 4 bits are used on a byte at most. Weirdly enough, the chest containing the Aero upgrade in Neverland isn't here but every other chest yes. The clams in Atlantica have their own field see WAY below. |
 | 0x07D0 | 0x07 | Summons | The contain the IDs of the unlocked Summons in order you obtain them. There are 7 slots because of Bahamut who was scrapped but his name/command can be added to the Summon menu by filling one of the slots with his ID. |
-| 0x07D8 | 0x24 x 0x02 | Heartless Kill Counts | How many Heartless you defeated of each kind. There are 2 unused slots in vanilla that got filled in FM but FM still expands this (see the FM section) and creates 4 unused slots. This is where the 2 versions branch. |
+| 0x07D8 | 0x24 x 0x02 | Heartless Kill Counts | How many Heartless you defeated of each kind. There are 2 unused slots in vanilla that got filled in FM but FM still expands this (see the FM section) and creates 4 unused slots. *This is where the 2 versions start branching for the **first** time.* |
 | 0x082C | 0x03 | Shortcuts |  |
 | 0x0836 | 0x02 | Curative spells cast on friend | Curative spells cast on friend entry in the —Battle Record—. |
 | 0x083E | 0x02 | Heartless defeated | Heartless defeated entry in the —Battle Record—. |
@@ -36,7 +36,7 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x084A | 0x02 | Times hit by an enemy | Times hit by an enemy entry in the —Battle Record—. |
 | 0x084C | 0x02 | Party member knockouts | Party member knockouts entry in the —Battle Record—. |
 | 0x084E | 0x02 | Times defeated (Death Counter) | Times defeated entry in the —Battle Record—. |
-| 0x0F26 | 0x01 | Current Cup |  |
+| 0x0F26 | 0x01 | Current Cup | *From this point vanilla and Final Mix are aligned once again.* |
 | 0x0F36 | 0x01 | Phil Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
 | 0x0F37 | 0x01 | Pegasus Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
 | 0x0F38 | 0x01 | Hercules Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
@@ -44,6 +44,19 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x0F4C | 0x18 x 0x04 | Olympus Coliseum Minigames | Mostly minigame record times of Olympus Coliseum but not always. |
 | 0x0F69 | 0x01 | Gold Match Progress | 1 if Gold Match is beaten. The cutscenes stop playing. Part of *Olympus Coliseum Minigames*. |
 | 0x0F6A | 0x01 | Platinum Match Progress | 1 if Platinum Match is beaten. The cutscenes stop playing. Part of *Olympus Coliseum Minigames*. |
+| 0x101B | 0x01 | Tidus Wins | Number of times YOU won against Tidus. |
+| 0x101C | 0x01 | Wakka Wins | Number of times YOU won against Wakka. |
+| 0x101D | 0x01 | Selphie Wins | Number of times YOU won against Selphie. |
+| 0x1036 | 0x02 | Sora Wins | Number of times Sora won against Riku. |
+| 0x1038 | 0x02 | Riku Wins | Number of times Riku won against Sora. |
+| 0x105C | 0x01 | Tidus Event | Tidus cutscene watched. |
+| 0x105D | 0x01 | Wakka Event | Wakka cutscene watched. |
+| 0x105E | 0x01 | Selphie Event | Selphie cutscene watched. |
+| 0x1114 | 0x01 | Weapon Backup | Keychain used before losing the Keyblade in Hollow Bastion. |
+| 0x1207 | 0x06 | Slides | Deep Jungle Slides. |
+| 0x1212 | 0x01 | Slides Watched | Deep Jungle Slides. |
+| 0x1500 | 0x14 | World Progresses |  |
+| 0x16D1 | 0x0A | Raft | Name of the raft. Uses KH1's custom encoding. Vanilla USA/EU, English patched PS2 FM and Remix has the same encoding. |
 
 ## Character structure
 
