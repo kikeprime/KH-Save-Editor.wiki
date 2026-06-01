@@ -35,32 +35,32 @@ There are 10 characters in order Sora, Donald, Goofy, Tarzan, Winnie the Pooh, A
 This structure holds their stats, equipment and abilities and `0x74` bytes long.<br>
 The table contains relative offsets.
 
-| Offset | Name | Description |
-| :----- | :--: | ----------- |
-| `0x00` | Level | The character's level. |
-| `0x01` | Current HP | In the save file it's actually the max HP with the equipments' effects applied. In memory it's the current HP. |
-| `0x02` | Max HP | The base max HP stat without the effects of the character's equipment. |
-| `0x03` | Current MP | Same as Current HP |
-| `0x04` | Max MP | Same as Max HP |
-| `0x05` | Max AP | Max AP stat. |
-| `0x06` | Strength | Strength stat. |
-| `0x07` | Defense | Defense stat. |
-| `0x08 - 0x18` | Resistances | The base resistance stats without the effects of equipment. The value is the percent of damage you get from the associated element. So normal damage means `100` (`0x64`) and 20% resistance means `80` (`0x50`). These never change normally and defined by btltbl.bin. Only Donald and Goofy differ from getting normal damage from everything. |
-| `0x08` | Physical Resistance |  |
-| `0x0A` | Fire Resistance |  |
-| `0x0B` | Blizzard Resistance |  |
-| `0x0C` | Thunder Resistance |  |
-| `0x0D` | Dark Resistance |  |
-| `0x18` | Accessory Slots | The number of usable accessory slots. A character can only have 8 slots at most. |
-| `0x19 - 0x21` | Accessories | Each byte contains an item ID and there are 8 slots. |
-| `0x21` | Item Slots | The number of usable item slots. A character can only have 8 slots at most. |
-| `0x22 - 0x2A` | Items | Each byte contains an item ID and there are 8 slots. |
-| `0x2A - 0x32` | Unknown | Unknown data. |
-| `0x32` | Weapon | The currently equipped weapon's item ID. |
-| `0x33 - 0x38` | Unknown | Unknown data. |
-| `0x38 - 0x3A` | Sub MP | The value behind the orange MP bar. `0x1E` (`30` in decimal) is equivalent to 1 MP. In the PS2 versions, it is only read on file load but updated in real time. In the Remix versions it's not loaded but keeps the previous value. |
-| `0x3A - 0x3C` | Unknown | Unknown data. |
-| `0x3C - 0x40` | EXP | The character's EXP. |
-| `0x40 - 0x70` | Abilities | 48 ability slots. Each byte contains an ability ID and a slot's ability is equipped if the byte's value is higher than 0 but the highest bit is 0 which means less than 128. So if bit index 7 is 0 then the ability is active else inactive. The ability menu only shows abilities up to the 1st empty slot. Value 0 means an empty slot despite being technically enabled.
-| `0x70` | Spells | The unlocked spells for the character. The highest bit is unused because there are only 7 spells in the game. The Magic command in the Command Menu is unlocked if at least 1 spell is unlocked for Sora. |
-| `0x71 - 0x74` | Unknown | Unknown data. |
+| Offset | Size | Name | Description |
+| :----- | :--: | :--: | ----------- |
+| 0x00 | 0x01 | Level | The character's level. |
+| 0x01 | 0x01 | Current HP | In the save file it's actually the max HP with the equipments' effects applied. In memory it's the current HP. |
+| 0x02 | 0x01 | Max HP | The base max HP stat without the effects of the character's equipment. |
+| 0x03 | 0x01 | Current MP | Same as Current HP |
+| 0x04 | 0x01 | Max MP | Same as Max HP |
+| 0x05 | 0x01 | Max AP | Max AP stat. |
+| 0x06 | 0x01 | 0x01 | Strength | Strength stat. |
+| 0x07 | 0x01 | Defense | Defense stat. |
+| 0x08 | 0x10 | Resistances | The base resistance stats without the effects of equipment. The value is the percent of damage you get from the associated element. So normal damage means `100` (`0x64`) and 20% resistance means `80` (`0x50`). These never change normally and defined by btltbl.bin. Only Donald and Goofy differ from getting normal damage from everything. |
+| 0x08 | 0x01 | Physical Resistance |  |
+| 0x0A | 0x01 | Fire Resistance |  |
+| 0x0B | 0x01 | Blizzard Resistance |  |
+| 0x0C | 0x01 | Thunder Resistance |  |
+| 0x0D | 0x01 | Dark Resistance |  |
+| 0x18 | 0x01 | Accessory Slots | The number of usable accessory slots. A character can only have 8 slots at most. |
+| 0x19 | 0x08 | Accessories | Each byte contains an item ID and there are 8 slots. |
+| 0x21 | 0x01 | Item Slots | The number of usable item slots. A character can only have 8 slots at most. |
+| 0x22 | 0x08 | Items | Each byte contains an item ID and there are 8 slots. |
+| 0x2A | 0x08 | Unknown | Unknown data. |
+| 0x32 | 0x01 | Weapon | The currently equipped weapon's item ID. |
+| 0x33 | 0x05 | Unknown | Unknown data. |
+| 0x38 | 0x02 | Sub MP | The value behind the orange MP bar. `0x1E` (`30` in decimal) is equivalent to 1 MP. In the PS2 versions, it is only read on file load but updated in real time. I analyzed its usage in the Remix versions more due to my level 1 run where it's only loaded if you load your file from the title screen. If you die it doesn't matter if you select Continue or Load Game, the value won't be load but keeps the value from the time of death. This may or may not apply to the PS2 versions too. |
+| 0x3A | 0x02 | Unknown | Unknown data. |
+| 0x3C | 0x04 | EXP | The character's EXP. Normally all characters have the same EXP at all times even Pooh. |
+| 0x40 | 0x30 | Abilities | 48 ability slots. Each byte contains an ability ID and a slot's ability is equipped if the byte's value is higher than 0 but the highest bit is 0 which means less than 128. So if bit index 7 is 0 then the ability is active else inactive. The ability menu only shows abilities up to the 1st empty slot. Value 0 means an empty slot despite being technically enabled.
+| 0x70 | 0x01 | Spells | The unlocked spells for the character. The highest bit is unused because there are only 7 spells in the game. The Magic command in the Command Menu is unlocked if at least 1 spell is unlocked for Sora. |
+| 0x71 | 0x03 | Unknown | Unknown data. |
