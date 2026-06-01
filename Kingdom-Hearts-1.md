@@ -59,7 +59,7 @@ The table contains relative offsets.
 | 0x03 | 0x01 | Current MP | Same as Current HP |
 | 0x04 | 0x01 | Max MP | Same as Max HP |
 | 0x05 | 0x01 | Max AP | Max AP stat. |
-| 0x06 | 0x01 | 0x01 | Strength | Strength stat. |
+| 0x06 | 0x01 | Strength | Strength stat. |
 | 0x07 | 0x01 | Defense | Defense stat. |
 | 0x08 | 0x10 | Resistances | The base resistance stats without the effects of equipment. The value is the percent of damage you get from the associated element. So normal damage means `100` (`0x64`) and 20% resistance means `80` (`0x50`). These never change normally and defined by btltbl.bin. Only Donald and Goofy differ from getting normal damage from everything. |
 | 0x08 | 0x01 | Physical Resistance |  |
