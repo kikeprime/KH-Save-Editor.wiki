@@ -28,6 +28,22 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x05CC | 0x01FD | Treasures | The flags for opened treasure chests. Only a portion of them I know are used and the treasure chest flags are only on indices divisible by 4 and only 4 bits are used on a byte at most. Weirdly enough, the chest containing the Aero upgrade in Neverland isn't here but every other chest yes. The clams in Atlantica have their own field see WAY below. |
 | 0x07D0 | 0x07 | Summons | The contain the IDs of the unlocked Summons in order you obtain them. There are 7 slots because of Bahamut who was scrapped but his name/command can be added to the Summon menu by filling one of the slots with his ID. |
 | 0x07D8 | 0x24 x 0x02 | Heartless Kill Counts | How many Heartless you defeated of each kind. There are 2 unused slots in vanilla that got filled in FM but FM still expands this (see the FM section) and creates 4 unused slots. This is where the 2 versions branch. |
+| 0x082C | 0x03 | Shortcuts |  |
+| 0x0836 | 0x02 | Curative spells cast on friend | Curative spells cast on friend entry in the —Battle Record—. |
+| 0x083E | 0x02 | Heartless defeated | Heartless defeated entry in the —Battle Record—. |
+| 0x0844 | 0x02 | Attacks deflected | Attacks deflected entry in the —Battle Record—. |
+| 0x0848 | 0x02 | Total item usage | Total item usage entry in the —Battle Record—. |
+| 0x084A | 0x02 | Times hit by an enemy | Times hit by an enemy entry in the —Battle Record—. |
+| 0x084C | 0x02 | Party member knockouts | Party member knockouts entry in the —Battle Record—. |
+| 0x084E | 0x02 | Times defeated (Death Counter) | Times defeated entry in the —Battle Record—. |
+| 0x0F26 | 0x01 | Current Cup |  |
+| 0x0F36 | 0x01 | Phil Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
+| 0x0F37 | 0x01 | Pegasus Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
+| 0x0F38 | 0x01 | Hercules Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
+| 0x0F39 | 0x01 | Hades Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
+| 0x0F4C | 0x18 x 0x04 | Olympus Coliseum Minigames | Mostly minigame record times of Olympus Coliseum but not always. |
+| 0x0F69 | 0x01 | Gold Match Progress | 1 if Gold Match is beaten. The cutscenes stop playing. Part of *Olympus Coliseum Minigames*. |
+| 0x0F6A | 0x01 | Platinum Match Progress | 1 if Platinum Match is beaten. The cutscenes stop playing. Part of *Olympus Coliseum Minigames*. |
 
 ## Character structure
 
