@@ -49,9 +49,9 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x101D | 0x01 | Selphie Wins | Number of times YOU won against Selphie. |
 | 0x1036 | 0x02 | Sora Wins | Number of times Sora won against Riku. |
 | 0x1038 | 0x02 | Riku Wins | Number of times Riku won against Sora. |
-| 0x105C | 0x01 | Tidus Event | Tidus cutscene watched. |
-| 0x105D | 0x01 | Wakka Event | Wakka cutscene watched. |
-| 0x105E | 0x01 | Selphie Event | Selphie cutscene watched. |
+| 0x103A | 0x01 | Tidus Event | Tidus cutscene watched. |
+| 0x103B | 0x01 | Wakka Event | Wakka cutscene watched. |
+| 0x103C | 0x01 | Selphie Event | Selphie cutscene watched. |
 | 0x1114 | 0x01 | Weapon Backup | Keychain used before losing the Keyblade in Hollow Bastion. |
 | 0x1207 | 0x06 | Slides | Deep Jungle Slides. |
 | 0x1212 | 0x01 | Slides Watched | Deep Jungle Slides. |
