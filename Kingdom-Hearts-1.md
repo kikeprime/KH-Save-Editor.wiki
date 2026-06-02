@@ -32,10 +32,12 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x0836 | 0x02 | Curative spells cast on friend | Curative spells cast on friend entry in the —Battle Record—. |
 | 0x083E | 0x02 | Heartless defeated | Heartless defeated entry in the —Battle Record—. |
 | 0x0844 | 0x02 | Attacks deflected | Attacks deflected entry in the —Battle Record—. |
+| 0x0846 | 0x02 | Times taken damage | A hidden statistic. |
 | 0x0848 | 0x02 | Total item usage | Total item usage entry in the —Battle Record—. |
 | 0x084A | 0x02 | Times hit by an enemy | Times hit by an enemy entry in the —Battle Record—. |
 | 0x084C | 0x02 | Party member knockouts | Party member knockouts entry in the —Battle Record—. |
 | 0x084E | 0x02 | Times defeated (Death Counter) | Times defeated entry in the —Battle Record—. |
+| 0x0856 | 0x02 | Times using your weapon | A hidden statistic. |
 | 0x0F26 | 0x01 | Current Cup | *From this point vanilla and Final Mix are aligned once again.* |
 | 0x0F36 | 0x01 | Phil Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
 | 0x0F37 | 0x01 | Pegasus Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
