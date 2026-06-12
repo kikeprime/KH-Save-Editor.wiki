@@ -26,7 +26,7 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x0499 | 0x0100 | Inventory | The byte with index `i` stores the amount of item with index `i` in the stock. `0x0499` is technically unknown I just put here for easier indexing though it seems to be unused. |
 | 0x0599 | 0x30 | Shared Abilities | The 48 shared ability slots though we all know that there are only 4 shared abilities but hey it's awesome. These work the same as for characters. |
 | 0x05CC | 0x01FD | Treasures | The flags for opened treasure chests. Only a portion of them I know are used and the treasure chest flags are only on indices divisible by 4 and only 4 bits are used on a byte at most. Weirdly enough, the chest containing the Aero upgrade in Neverland isn't here but every other chest yes. The clams in Atlantica have their own field see WAY below. |
-| 0x07D0 | 0x07 | Summons | The contain the IDs of the unlocked Summons in order you obtain them. There are 7 slots because of Bahamut who was scrapped but his name/command can be added to the Summon menu by filling one of the slots with his ID. |
+| 0x07D0 | 0x07 | Summons | They contain the IDs of the unlocked Summons in order you obtain them. There are 7 slots because of Bahamut who was scrapped but his name/command can be added to the Summon menu by filling one of the slots with his ID. |
 | 0x07D8 | 0x24 x 0x02 | Heartless Kill Counts | How many Heartless you defeated of each kind. There are 2 unused slots in vanilla that got filled in FM but FM still expands this (see the FM section) and creates 4 unused slots. *This is where the 2 versions start branching for the **first** time.* |
 | 0x082C | 0x03 | Shortcuts |  |
 | 0x0836 | 0x02 | Curative spells cast on friend | Curative spells cast on friend entry in the —Battle Record—. |
@@ -38,7 +38,11 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x084C | 0x02 | Party member knockouts | Party member knockouts entry in the —Battle Record—. |
 | 0x084E | 0x02 | Times defeated (Death Counter) | Times defeated entry in the —Battle Record—. |
 | 0x0856 | 0x02 | Times using your weapon | A hidden statistic. |
-| 0x0F26 | 0x01 | Current Cup | *From this point vanilla and Final Mix are aligned once again.* |
+| | | | *From this point vanilla and Final Mix are aligned once again.* |
+| 0x0E3A | 0x01 | All Dalmatians event | Cutscene flag. |
+| 0x0E3C | 0x0A | Dalmatian gifts | Flags for the obtained gifts. The Torn Page shares its byte with the other gift you get at the same time. |
+| 0x0E47 | 0x01 | Dalmatian gift ready | You have a gift from Pongo and Perdita. |
+| 0x0F26 | 0x01 | Current Cup | |
 | 0x0F36 | 0x01 | Phil Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
 | 0x0F37 | 0x01 | Pegasus Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
 | 0x0F38 | 0x01 | Hercules Cup Progress | Which modes are unlocked/beaten. (Normal, Solo, Time Trial) |
@@ -59,6 +63,9 @@ Offset is the start file offset. Size is in bytes and if it's a multibyte struct
 | 0x1212 | 0x01 | Slides Watched | Deep Jungle Slides. |
 | 0x1500 | 0x14 | World Progresses |  |
 | 0x16D1 | 0x0A | Raft | Name of the raft. Uses KH1's custom encoding. Vanilla USA/EU, English patched PS2 FM and Remix has the same encoding. |
+| 0x16E3 | 0x17 | Journal Characters | Bit field for the Characters tab in Jiminy's Journal. I included its FM size here because the last byte is only used by Red Armor and doesn't interfere with anything in vanilla. Only 16 bytes are used in vanilla JP the other 7 bytes store vanilla USA or FM additions. |
+| 0x1703 | 0x0D | Dalmatians | Bit field for the 99 lost puppies. Actually you can toggle them 1 by 1 and not in groups of 3. This only affects Jiminy's Journal and what Pongo and Perdita does when you visit them. You can still obtain the puppies from their chests. |
+| 0x1728 | 0x46 x 0x04 | Minigames | Stores the minigame record scores and times. |
 
 ## Character structure
 
